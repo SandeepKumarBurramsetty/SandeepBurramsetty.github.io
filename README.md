@@ -6,24 +6,20 @@ All biography, links, dates, project copy, and placeholders live in one file:
 
 `src/data/portfolio.ts`
 
-## Replace the placeholders
+## Replace the remaining placeholders
 
-Search that file for `EDIT`.
+Search that file for `EDIT`. Two fields are still open because they are not on the resume:
 
 | What | Where |
 | --- | --- |
-| Email, GitHub, LinkedIn | `profile.email`, `profile.githubUrl`, `profile.linkedinUrl` |
-| Resume | Add your PDF under `public/`, then set `profile.resumeUrl` (for example `"/resume.pdf"`). The current file is `public/resume-placeholder.pdf`. |
-| Current role start date | `experience` → United Wholesale Mortgage → `dates`. Replace `[Start Date]`. |
-| Previous role | Company, dates, summary, and contributions on the Senior .NET Full Stack Developer entry. When it is real, set `placeholder: false`. |
-| Measured impact | Each project has `measuredImpact`. Replace the bracketed sentence only with a figure you can verify. |
+| GitHub | `profile.githubUrl` is still `https://github.com/your-username`. |
+| Euniverse end date | `experience` → Euniverse Technologies → `dates` is `Jan 2024 – [End Date]`. |
 
-Bracketed text such as `[Previous company]` means the words are still yours to write.
+Email, phone, LinkedIn, the portrait, and the resume PDF are already filled in. The resume file is `public/Sandeep-Kumar-Burramsetty-Resume.pdf`.
 
-`display.showPlaceholders` controls the editing chrome:
+`display.showPlaceholders` is `false`, which hides the site-wide editing note. A field that is still bracketed, or still uses `your-username`, keeps its own Placeholder chip.
 
-- `true` shows “Placeholder” chips, the unfinished previous role, and empty measured-impact slots.
-- `false` hides that chrome. Previous roles still marked `placeholder: true` are omitted. A measured-impact line that still contains `[brackets]` is omitted. Sentences you wrote without brackets stay on the page.
+Do not add metrics, client names, or technologies that are not on the resume or already confirmed in this file.
 
 Do not add metrics, client names, or technologies that are not confirmed. Leave a bracketed line, or delete it, instead of estimating.
 
@@ -49,9 +45,18 @@ npm run preview
 
 ## Deploy
 
-Upload the contents of `dist/` to any static host: Azure Static Web Apps, Netlify, Cloudflare Pages, GitHub Pages, or S3.
+`npm run build` writes a static site to `dist/`. GitHub Pages is set up in `.github/workflows/pages.yml`. It builds on every push to `main` and publishes the site.
 
-If the site is served from a subpath, set Vite `base` in `vite.config.ts` before building.
+The custom domain is `sandeepburramsetty.com` (`public/CNAME`). GitHub Pages also serves the site at `https://sandeepkumarburramsetty.github.io` once the repository `SandeepKumarBurramsetty.github.io` exists and the workflow has run.
+
+At the domain registrar, point the name at GitHub Pages:
+
+- `sandeepburramsetty.com` — four A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `www.sandeepburramsetty.com` — a CNAME record to `sandeepkumarburramsetty.github.io`
+
+Then turn on Enforce HTTPS in the repository’s Pages settings.
+
+If the site is served from a subpath instead, set Vite `base` in `vite.config.ts` before building.
 
 ## Stack
 

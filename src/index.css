@@ -154,6 +154,28 @@ body {
     animation: enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  .portrait-frame {
+    padding: 1px;
+    border-radius: 1.15rem;
+    background: linear-gradient(
+      145deg,
+      rgba(122, 162, 255, 0.9),
+      rgba(196, 182, 255, 0.45) 46%,
+      rgba(231, 237, 246, 0.22)
+    );
+    box-shadow:
+      0 24px 50px rgba(0, 0, 0, 0.45),
+      0 0 48px rgba(122, 162, 255, 0.14);
+  }
+
+  .portrait-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(1.15rem - 1px);
+    filter: contrast(1.05);
+  }
+
   .enter-1 { animation-delay: 0.05s; }
   .enter-2 { animation-delay: 0.12s; }
   .enter-3 { animation-delay: 0.2s; }

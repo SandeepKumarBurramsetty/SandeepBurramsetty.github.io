@@ -47,6 +47,14 @@ export function Contact() {
       download: false,
     },
     {
+      label: "Phone",
+      value: profile.phone,
+      href: "tel:+18067019354",
+      action: "Call",
+      external: false,
+      download: false,
+    },
+    {
       label: "GitHub",
       value: profile.githubUrl,
       href: profile.githubUrl,

@@ -15,8 +15,9 @@ export function isKnownPlaceholder(value: string): boolean {
 }
 
 export function showPlaceholderChip(value?: string): boolean {
-  if (!portfolio.display.showPlaceholders) return false;
-  if (value === undefined) return true;
+  // A missing value marks a whole unfinished block, which follows the global flag.
+  // A value that is still a placeholder stays marked even after the flag is turned off.
+  if (value === undefined) return portfolio.display.showPlaceholders;
   return isKnownPlaceholder(value);
 }
 

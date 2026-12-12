@@ -59,8 +59,16 @@ export type ExperienceEntry = {
   current: boolean;
   /** Hide the whole entry when showPlaceholders is false. */
   placeholder: boolean;
+  location?: string;
+  client?: string;
   summary?: string;
   contributions: readonly string[];
+};
+
+export type Education = {
+  school: string;
+  credential: string;
+  detail: string;
 };
 
 export type RagStage = {
@@ -96,8 +104,10 @@ export type Portfolio = {
     summary: readonly string[];
     aboutBridge: string;
     email: string;
+    phone: string;
     githubUrl: string;
     linkedinUrl: string;
+    portraitSrc: string;
     /** Path in public/, or an absolute URL. EDIT */
     resumeUrl: string;
     resumeDownloadName: string;
@@ -121,6 +131,8 @@ export type Portfolio = {
   skills: readonly SkillGroup[];
   projects: readonly Project[];
   experience: readonly ExperienceEntry[];
+  education: Education;
+  certifications: readonly string[];
   ai: {
     stages: readonly RagStage[];
     topics: readonly AiTopic[];
@@ -133,7 +145,7 @@ export const portfolio = {
      * Set to false after placeholders below are replaced.
      * EDIT
      */
-    showPlaceholders: true,
+    showPlaceholders: false,
   },
   profile: {
     name: "Sandeep Kumar Burramsetty",
@@ -148,7 +160,7 @@ export const portfolio = {
       "AI Software Engineer specializing in Generative AI, enterprise applications, and scalable full-stack solutions.",
     heroIntro:
       "I design and build production systems that make enterprise information easier to reach — through software architecture, intelligent search, and Generative AI.",
-    currentLine: "Software Developer 3 · United Wholesale Mortgage",
+    currentLine: "AI Software Developer 3 · United Wholesale Mortgage",
     heroMeta: "Enterprise · Generative AI · .NET",
     summary: [
       "I am a software engineer passionate about building scalable enterprise applications and AI-powered solutions. My expertise spans full-stack development, cloud engineering, enterprise content management, and Generative AI.",
@@ -156,18 +168,14 @@ export const portfolio = {
       "My focus is on building production-ready applications that make information more accessible, improve workflows, and deliver meaningful business value.",
     ],
     aboutBridge:
-      "I am taking that enterprise and full-stack practice into AI engineering — RAG, intelligent document search, and cloud-native delivery.",
-    /* EDIT: replace with your real email */
-    email: "sandeep.burramsetty@example.com",
-    /* EDIT: replace with your GitHub profile URL */
+      "That practice now includes ChatUWM at United Wholesale Mortgage: a Generative AI chatbot for finding enterprise knowledge through conversation, built with RAG, embeddings, and semantic search.",
+    email: "sandeep.techemail@gmail.com",
+    phone: "+1 806-701-9354",
+    /* EDIT: GitHub is not on the resume. Replace this URL when you have a public profile. */
     githubUrl: "https://github.com/your-username",
-    /* EDIT: replace with your LinkedIn profile URL */
-    linkedinUrl: "https://www.linkedin.com/in/your-username",
-    /**
-     * EDIT: put your PDF in public/ and point this at it,
-     * for example "/resume.pdf".
-     */
-    resumeUrl: "/resume-placeholder.pdf",
+    linkedinUrl: "https://www.linkedin.com/in/sandeepbk",
+    portraitSrc: "/portrait.png",
+    resumeUrl: "/Sandeep-Kumar-Burramsetty-Resume.pdf",
     resumeDownloadName: "Sandeep-Kumar-Burramsetty-Resume.pdf",
     copyrightYear: 2026,
     contactNote:
@@ -200,7 +208,7 @@ export const portfolio = {
       index: "03",
       eyebrow: "Work",
       title: "Featured projects",
-      lede: "Intelligent document search, enterprise content management, and full-stack applications with AI inside the workflow.",
+      lede: "ChatUWM at United Wholesale Mortgage, material-tracking systems for Johnson and Johnson, and policy applications for Nationwide Insurance.",
     },
     experience: {
       id: "experience",
@@ -208,7 +216,7 @@ export const portfolio = {
       index: "04",
       eyebrow: "Experience",
       title: "Professional experience",
-      lede: "Engineering ownership across enterprise applications, content, search, and AI-powered document discovery.",
+      lede: "Enterprise applications and Generative AI at United Wholesale Mortgage, with earlier full-stack delivery for Johnson and Johnson and Nationwide Insurance.",
     },
     ai: {
       id: "ai",
@@ -260,17 +268,17 @@ export const portfolio = {
     {
       id: "programming",
       title: "Programming",
-      skills: ["C#", ".NET", ".NET Core", "ASP.NET Core", "TypeScript", "JavaScript", "SQL"],
+      skills: ["C#", ".NET", ".NET Core", "ASP.NET Core", "TypeScript", "JavaScript", "Python", "SQL"],
     },
     {
       id: "frontend",
       title: "Frontend",
-      skills: ["Angular", "HTML5", "CSS3", "Responsive UI Development"],
+      skills: ["Angular", "React", "HTML5", "CSS3", "Bootstrap", "Responsive UI Development"],
     },
     {
       id: "backend",
       title: "Backend",
-      skills: ["REST APIs", "Microservices", "MVC", "Entity Framework"],
+      skills: ["REST APIs", "Microservices", "MVC", "Entity Framework", "ADO.NET", "LINQ"],
     },
     {
       id: "ai",
@@ -278,12 +286,13 @@ export const portfolio = {
       skills: [
         "LLM Integration",
         "Retrieval-Augmented Generation (RAG)",
+        "Embeddings",
         "Semantic Search",
+        "Document Chunking",
         "Document Intelligence",
         "Prompt Engineering",
         "AI-powered Applications",
         "Vector Search",
-        "Content Chunking",
       ],
     },
     {
@@ -293,130 +302,180 @@ export const portfolio = {
         "Microsoft Azure",
         "Azure AI Search",
         "Azure Cognitive Services",
-        "AWS",
         "Azure DevOps",
+        "Azure App Service",
+        "AWS",
+        "Docker",
+        "Kubernetes",
         "Jenkins",
         "CI/CD",
       ],
     },
     {
+      id: "data",
+      title: "Data",
+      skills: ["SQL Server", "MySQL", "PostgreSQL", "MongoDB", "Oracle", "SSRS"],
+    },
+    {
       id: "enterprise",
       title: "Enterprise Technologies",
-      skills: ["Sitecore", "Enterprise Content Management", "Search Indexing", "Jira"],
+      skills: ["Sitecore", "Coveo", "Hyland Nuxeo", "Enterprise Content Management", "Enterprise Search", "Jira"],
     },
   ],
   projects: [
     {
-      id: "document-search",
-      name: "AI-Powered Enterprise Document Search",
+      id: "chatuwm",
+      name: "ChatUWM",
       summary:
-        "Intelligent document discovery with Generative AI. People ask a question and the system retrieves relevant knowledge articles and documents, then returns a contextual answer. The architecture is RAG: content is ingested, chunked, indexed, and retrieved, with Azure-based search indexing behind retrieval.",
+        "An internal Generative AI chatbot at United Wholesale Mortgage. Employees ask questions in natural language and reach relevant enterprise knowledge, content, and information. The work connects retrieval-augmented generation, embeddings, semantic search, and content indexing across Sitecore, Coveo, and Hyland Nuxeo.",
       architecture: [
-        "Question-based search over knowledge articles and documents",
-        "RAG-based architecture",
-        "Content ingestion, chunking, indexing, and retrieval",
-        "Azure-based search indexing strategies",
-        "Retrieval of relevant content with contextual answers",
+        "Conversational search over enterprise knowledge and documents",
+        "RAG and large language model workflows",
+        "Document ingestion, content extraction, and chunking",
+        "Embeddings and semantic search over indexed knowledge",
+        "Content indexing across Sitecore, Coveo, and Hyland Nuxeo",
       ],
       technologies: [
-        "Generative AI",
-        "Retrieval-Augmented Generation (RAG)",
-        "Content Chunking",
-        "Azure-based search indexing",
-        "Semantic Search",
-      ],
-      impact: [
-        "Knowledge articles and documents can be reached by asking a question.",
-        "Answers stay contextual, grounded in the content that was retrieved.",
-      ],
-      /* EDIT: replace with a verified result, or leave brackets to hide it later. */
-      measuredImpact:
-        "[Add a verified result — a figure you can stand behind. Remove this if you would rather publish no number.]",
-    },
-    {
-      id: "ecm",
-      name: "Enterprise Content Management Platform",
-      summary:
-        "Scalable content management for the enterprise, with Sitecore in the content workflow. The work covers content indexing and retrieval, enterprise search, and backend development in C#\u00A0and\u00A0.NET.",
-      architecture: [
-        "Scalable content management",
-        "Sitecore integration",
-        "Content indexing and retrieval",
-        "Enterprise search",
-        "Backend services in C#\u00A0and\u00A0.NET",
-      ],
-      technologies: [
-        "Sitecore",
-        "Enterprise Content Management",
-        "Search Indexing",
-        "Enterprise Search",
         "C#",
-        ".NET",
+        ".NET Core",
+        "ASP.NET Core",
+        "REST APIs",
+        "Generative AI",
+        "RAG",
+        "Embeddings",
+        "Semantic Search",
+        "Sitecore",
+        "Coveo",
+        "Hyland Nuxeo",
       ],
       impact: [
-        "Enterprise content can be managed, indexed, and retrieved from one platform.",
-        "Search sits with the content system, backed by C#\u00A0and\u00A0.NET services.",
+        "Employees can discover and access enterprise knowledge, content, and information through conversational interactions.",
+        "Documents and knowledge articles are indexed so AI-powered experiences can retrieve them.",
       ],
-      /* EDIT */
-      measuredImpact:
-        "[Add a verified result — a figure you can stand behind. Remove this if you would rather publish no number.]",
+      measuredImpact: "",
     },
     {
-      id: "fullstack-ai",
-      name: "AI-Integrated Full Stack Applications",
+      id: "jnj-manufacturing",
+      name: "Material Tracking and Product Delivery",
       summary:
-        "Full-stack enterprise applications that bring AI capabilities into existing business workflows. The delivery path is an Angular frontend, a .NET backend, and REST APIs, with cloud deployment and CI/CD.",
+        "Websites for material tracking and product delivery in the lens manufacturing process, built at Euniverse Technologies for Johnson and Johnson in Jacksonville, FL. The stack is Angular on the front end and .NET Core services, microservices, and REST APIs against SQL Server.",
       architecture: [
-        "Full-stack enterprise applications",
-        "AI capabilities integrated into existing business workflows",
-        "REST API development",
-        "Angular frontend and .NET backend",
-        "Cloud deployment and CI/CD",
+        "Responsive front ends in Angular, HTML, CSS, and JavaScript",
+        "Microservices and REST APIs in .NET Core and C#",
+        "SQL Server and MySQL data access, including stored procedures",
+        "CI/CD in Azure DevOps and hosting on Azure App Service",
+        "Operational reporting with SSRS and Tableau",
       ],
-      technologies: ["Angular", ".NET", "REST APIs", "CI/CD", "Cloud deployment", "Generative AI"],
+      technologies: [
+        "Angular",
+        ".NET Core",
+        "C#",
+        "SQL Server",
+        "MySQL",
+        "Azure DevOps",
+        "Azure App Service",
+        "Entity Framework",
+        "SSRS",
+        "Tableau",
+      ],
       impact: [
-        "AI capabilities run inside existing business workflows.",
-        "The same applications ship through REST APIs, Angular, .NET, cloud deployment, and CI/CD.",
+        "Reduced release cycles by 20% by setting up automated CI/CD pipelines in Azure DevOps.",
+        "Enhanced database performance by up to 30% by optimizing MySQL queries, stored procedures, and schemas.",
       ],
-      /* EDIT */
-      measuredImpact:
-        "[Add a verified result — a figure you can stand behind. Remove this if you would rather publish no number.]",
+      measuredImpact: "",
+    },
+    {
+      id: "nationwide",
+      name: "Nationwide Insurance Management Applications",
+      summary:
+        "Insurance management applications for Nationwide Insurance, supporting policy management and the customer experience. Delivery included ASP.NET and Angular interfaces, REST APIs, and CI/CD, with AWS and Azure used for hosting and storage.",
+      architecture: [
+        "ASP.NET, MVC, and Angular front ends",
+        "REST APIs with ASP.NET Web API, Node.js, and Express",
+        "CI/CD pipelines in TeamCity",
+        "AWS EC2 for hosting and S3 for storage",
+        "Azure deployments and SQL Server data access",
+      ],
+      technologies: [
+        "ASP.NET",
+        ".NET",
+        "Angular",
+        "REST APIs",
+        "TeamCity",
+        "AWS",
+        "Microsoft Azure",
+        "SQL Server",
+      ],
+      impact: [
+        "TeamCity CI/CD pipelines automated builds and deployments and improved delivery speed and code integration by up to 70%.",
+        "Delivery followed Agile ceremonies — stand-ups, sprint planning, and retrospectives — with unit tests around the C# applications.",
+      ],
+      measuredImpact: "",
     },
   ],
   experience: [
     {
       id: "uwm",
-      role: "Software Developer 3",
+      role: "AI Software Developer 3",
       company: "United Wholesale Mortgage (UWM)",
-      /* EDIT: replace [Start Date] with the real start, for example "Mar 2024 – Present". */
-      dates: "[Start Date] – Present",
+      location: "Pontiac, MI",
+      dates: "Jan 2025 – Present",
       current: true,
       placeholder: false,
+      summary:
+        "Develop and maintain enterprise .NET applications and contribute to ChatUWM, an internal Generative AI chatbot that helps employees discover enterprise knowledge through conversation.",
       contributions: [
-        "Enterprise application development.",
-        "AI-powered document search and intelligent knowledge discovery.",
-        "Content management and search indexing.",
-        "RAG-related implementation and document chunking.",
-        "Azure indexing strategies.",
-        ".NET application development.",
+        "Develop and maintain enterprise applications in C#, .NET Core, and ASP.NET Core, including REST APIs that connect applications, content sources, and AI features.",
+        "Contribute to ChatUWM, integrating enterprise content and knowledge into conversational experiences.",
+        "Support RAG and LLM workflows, including document ingestion, content extraction, chunking, embeddings, and semantic search.",
+        "Index ECM content with Sitecore, Coveo, and Hyland Nuxeo so documents and knowledge articles can be retrieved by AI-powered applications.",
+        "Work in Agile teams across the delivery path, including CI/CD, testing, deployment, and production support.",
       ],
     },
     {
-      id: "previous-senior-net",
-      role: "Senior .NET Full Stack Developer",
-      /* EDIT: company, dates, summary, and contributions. Then set placeholder to false. */
-      company: "[Previous company]",
-      dates: "[Start Date] – [End Date]",
+      id: "euniverse",
+      role: ".NET Full Stack Developer",
+      company: "Euniverse Technologies",
+      client: "Johnson and Johnson, Jacksonville, FL",
+      /* EDIT: the resume leaves the end date as [End Date]. Replace it when you have the month. */
+      dates: "Jan 2024 – [End Date]",
       current: false,
-      placeholder: true,
+      placeholder: false,
       summary:
-        "[One or two sentences on the product and your scope. Replace this placeholder.]",
+        "Develop and support websites for material tracking and product delivery in the lens manufacturing process.",
       contributions: [
-        "[A system or feature you owned end to end.]",
-        "[A technical decision — architecture, APIs, or delivery — and why it mattered.]",
-        "[How the work affected the team, the workflow, or the business. Keep this factual.]",
+        "Built responsive interfaces with Angular, HTML, CSS, JavaScript, Node.js, and Bootstrap.",
+        "Developed microservices and REST APIs with .NET Core, C#, and SQL Server.",
+        "Reduced release cycles by 20% with automated CI/CD pipelines in Azure DevOps.",
+        "Improved database performance by up to 30% by optimizing MySQL queries, stored procedures, and schemas.",
+        "Shipped reporting with SSRS and Tableau, and hosted applications on Azure App Service.",
       ],
     },
+    {
+      id: "nationwide",
+      role: ".NET Developer",
+      company: "Nationwide Insurance (TCS)",
+      dates: "Sep 2020 – July 2022",
+      current: false,
+      placeholder: false,
+      summary:
+        "Developed and supported insurance management applications, covering policy management and the customer experience, with Agile delivery and CI/CD.",
+      contributions: [
+        "Built the front end with Bootstrap, HTML5, CSS, and JavaScript, and application services in ASP.NET, C#, and Angular.",
+        "Created REST APIs with ASP.NET Web API, Node.js, and Express, and used LINQ and ADO.NET for data access.",
+        "Improved delivery speed and code integration by up to 70% with TeamCity CI/CD pipelines.",
+        "Hosted workloads on AWS EC2 and S3, and deployed applications and databases with Microsoft Azure.",
+      ],
+    },
+  ],
+  education: {
+    school: "Texas Tech University",
+    credential: "Master’s in Computer and Information Science",
+    detail: "CGPA 3.83/4.0",
+  },
+  certifications: [
+    "Microsoft Certified: Azure Developer Associate",
+    "Microsoft Certified: Power Platform Developer Associate",
   ],
   ai: {
     stages: [
@@ -451,7 +510,7 @@ export const portfolio = {
           "Each chunk is embedded and written to a search index. Schema, filters, and how the index is updated decide what production retrieval can actually do.",
         handoff: "Embeddings stored with the passage text, ready to be queried.",
         notes: [
-          "Azure-based indexing is the production path for enterprise search in this work, including Azure AI Search.",
+          "At UWM, content indexing for enterprise search runs through Coveo, Sitecore, and Hyland Nuxeo.",
           "Store the text that will be shown and cited, along with the vector.",
           "Indexing strategy includes freshness: how and when changed content is re-indexed.",
         ],
@@ -504,7 +563,7 @@ export const portfolio = {
       },
       {
         title: "Azure AI ecosystem",
-        body: "Azure AI Search, Azure Cognitive Services, and Azure indexing strategies are the platform side of this work.",
+        body: "Certified Azure Developer Associate. Shipped work includes Azure DevOps, Azure App Service, and Azure API Management, with AWS for hosting and storage on other systems. Azure AI Search and Azure Cognitive Services are part of that cloud toolkit.",
       },
       {
         title: "Production-ready AI systems",

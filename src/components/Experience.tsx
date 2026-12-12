@@ -31,6 +31,8 @@ export function Experience() {
               </div>
               <h3 className="mt-3 text-xl font-medium tracking-[-0.02em] text-paper">{entry.role}</h3>
               <p className="mt-1 text-base text-body">{entry.company}</p>
+              {entry.client ? <p className="mt-1 text-sm text-body">Client: {entry.client}</p> : null}
+              {entry.location ? <p className="mt-1 text-sm text-mist">{entry.location}</p> : null}
               <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-mist">
                 <span>{entry.dates}</span>
                 {entry.placeholder ? null : <PlaceholderChip value={entry.dates} />}
@@ -48,6 +50,25 @@ export function Experience() {
           </li>
         ))}
       </ol>
+      <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
+        <div className="bg-ink-2 p-6 sm:p-8">
+          <h3 className="text-[0.72rem] font-medium tracking-[0.18em] text-mist uppercase">Education</h3>
+          <p className="mt-3 text-lg font-medium tracking-[-0.02em] text-paper">{portfolio.education.school}</p>
+          <p className="mt-2 text-base leading-relaxed text-body">{portfolio.education.credential}</p>
+          <p className="mt-2 text-sm text-mist">{portfolio.education.detail}</p>
+        </div>
+        <div className="bg-ink-2 p-6 sm:p-8">
+          <h3 className="text-[0.72rem] font-medium tracking-[0.18em] text-mist uppercase">Certifications</h3>
+          <ul className="mt-3 space-y-2.5">
+            {portfolio.certifications.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-body">
+                <span className="mt-2 size-1 flex-none rounded-full bg-blue" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Section>
   );
 }
