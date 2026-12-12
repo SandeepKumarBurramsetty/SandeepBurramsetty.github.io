@@ -4,7 +4,7 @@ import { Section } from "./Section";
 export function Skills() {
   return (
     <Section copy={portfolio.sections.skills}>
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {portfolio.skills.map((group) => {
           const emphasized = group.id === "ai";
           return (

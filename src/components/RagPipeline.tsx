@@ -43,11 +43,11 @@ export function RagPipeline() {
               className={`relative h-full rounded-2xl border px-4 py-4 text-left transition-colors ${
                 selected
                   ? "border-blue/50 bg-blue/10"
-                  : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                  : "border-line bg-white hover:border-blue/30"
               } ${
                 index < stages.length - 1
                   ? `lg:after:absolute lg:after:top-8 lg:after:left-full lg:after:z-10 lg:after:h-px lg:after:w-3 lg:after:content-[''] ${
-                      connectorLit ? "lg:after:bg-blue/70" : "lg:after:bg-white/20"
+                      connectorLit ? "lg:after:bg-blue/70" : "lg:after:bg-line"
                     }`
                   : ""
               }`}
@@ -70,7 +70,7 @@ export function RagPipeline() {
             >
               <span
                 className={`grid size-8 place-items-center rounded-full border font-serif text-sm ${
-                  selected ? "border-blue/50 bg-ink text-blue" : "border-white/15 bg-ink text-mist"
+                  selected ? "border-blue/50 bg-ink text-blue" : "border-line bg-ink text-mist"
                 }`}
               >
                 {String(index + 1).padStart(2, "0")}

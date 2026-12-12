@@ -51,7 +51,7 @@ export function Projects() {
                 </div>
               </div>
               {measured ? (
-                <div className="mt-8 rounded-xl border border-dashed border-white/20 bg-white/[0.02] px-4 py-3.5">
+                <div className="mt-8 rounded-xl border border-dashed border-line bg-white px-4 py-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-[0.7rem] font-medium tracking-[0.16em] text-mist uppercase">
                       Measured impact

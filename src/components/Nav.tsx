@@ -55,7 +55,7 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      <div className="border-b border-white/10 bg-ink/75 backdrop-blur-xl">
+      <div className="border-b border-line bg-ink/75 backdrop-blur-xl">
         <Container className="flex h-16 items-center justify-between gap-4">
           <a href="#top" className="flex min-w-0 items-center gap-2.5 text-paper" onClick={close}>
             <Mark />
@@ -85,7 +85,7 @@ export function Nav() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-paper md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line text-paper md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
@@ -102,7 +102,7 @@ export function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation"
-          className="fixed inset-x-0 top-16 bottom-0 z-30 border-t border-white/10 bg-ink/95 backdrop-blur-xl md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-xl md:hidden"
         >
           <nav className="flex flex-col gap-1 px-5 py-6" aria-label="Mobile">
             {navItems.map((item) => {
@@ -113,7 +113,7 @@ export function Nav() {
                   href={`#${item.id}`}
                   aria-current={selected ? "true" : undefined}
                   onClick={close}
-                  className={`rounded-2xl px-4 py-3 text-lg ${selected ? "bg-white/5 text-paper" : "text-body"}`}
+                  className={`rounded-2xl px-4 py-3 text-lg ${selected ? "bg-blue/10 text-paper" : "text-body"}`}
                 >
                   <span className="mr-3 font-serif text-blue">{item.index}</span>
                   {item.nav}

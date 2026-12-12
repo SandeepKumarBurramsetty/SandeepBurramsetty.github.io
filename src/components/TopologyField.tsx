@@ -107,7 +107,7 @@ export function TopologyField() {
         const mid = (a.x + b.x) / 2;
         const fadeStart = width < 800 ? 0 : width * 0.2;
         const fade = Math.min(1, Math.max(0, (mid - fadeStart) / (width * 0.3)));
-        context.strokeStyle = `rgba(122, 162, 255, ${alpha * (0.2 + fade)})`;
+        context.strokeStyle = `rgba(37, 99, 235, ${alpha * (0.28 + fade * 0.35)})`;
         context.lineWidth = 1;
         context.beginPath();
         context.moveTo(a.x, a.y);
@@ -121,7 +121,7 @@ export function TopologyField() {
         const a = coords[pulseEdge[0]];
         const b = coords[pulseEdge[1]];
         context.beginPath();
-        context.fillStyle = "rgba(196, 182, 255, 0.95)";
+        context.fillStyle = "rgba(14, 143, 154, 0.9)";
         context.arc(a.x + (b.x - a.x) * along, a.y + (b.y - a.y) * along, 2.1, 0, Math.PI * 2);
         context.fill();
       }
@@ -133,8 +133,8 @@ export function TopologyField() {
         const fade = Math.min(1, Math.max(0.08, (x - fadeStart) / (width * 0.32)));
         context.beginPath();
         context.fillStyle = point.violet
-          ? `rgba(196, 182, 255, ${0.9 * fade})`
-          : `rgba(168, 196, 255, ${0.92 * fade})`;
+          ? `rgba(109, 74, 255, ${0.75 * fade})`
+          : `rgba(37, 99, 235, ${0.8 * fade})`;
         context.arc(x, y, point.hub ? 2.35 : 1.2, 0, Math.PI * 2);
         context.fill();
       }

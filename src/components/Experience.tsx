@@ -9,7 +9,7 @@ export function Experience() {
   return (
     <Section copy={portfolio.sections.experience}>
       <ol className="relative list-none space-y-8 p-0">
-        <span className="absolute top-2 bottom-2 left-[4px] w-px bg-white/10" aria-hidden="true" />
+        <span className="absolute top-2 bottom-2 left-[4px] w-px bg-line" aria-hidden="true" />
         {entries.map((entry) => (
           <li key={entry.id} className="relative pl-10">
             <span
@@ -19,7 +19,7 @@ export function Experience() {
               aria-hidden="true"
             />
             <article
-              className={`surface p-6 sm:p-8 ${entry.placeholder ? "border-dashed border-white/25" : ""}`}
+              className={`surface p-6 sm:p-8 ${entry.placeholder ? "border-dashed border-line" : ""}`}
             >
               <div className="flex flex-wrap items-center gap-2">
                 {entry.current ? (
@@ -41,7 +41,7 @@ export function Experience() {
               <ul className="mt-5 space-y-2.5">
                 {entry.contributions.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-relaxed text-body">
-                    <span className="mt-2 size-1 flex-none rounded-full bg-white/40" aria-hidden="true" />
+                    <span className="mt-2 size-1 flex-none rounded-full bg-blue/40" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -50,7 +50,7 @@ export function Experience() {
           </li>
         ))}
       </ol>
-      <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
+      <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
         <div className="bg-ink-2 p-6 sm:p-8">
           <h3 className="text-[0.72rem] font-medium tracking-[0.18em] text-mist uppercase">Education</h3>
           <p className="mt-3 text-lg font-medium tracking-[-0.02em] text-paper">{portfolio.education.school}</p>

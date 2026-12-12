@@ -12,13 +12,13 @@ export function Section({ copy, children }: SectionProps) {
     <section
       id={copy.id}
       aria-labelledby={`${copy.id}-title`}
-      className="scroll-mt-24 py-20 md:py-28"
+      className="scroll-mt-20 py-12 md:py-16"
     >
       <Container>
-        <header className="mb-12 max-w-3xl md:mb-16">
+        <header className="mb-8 max-w-3xl md:mb-10">
           <p className="mb-4 flex items-center gap-3 text-[0.72rem] font-medium tracking-[0.22em] text-mist uppercase">
             <span className="font-serif text-base tracking-normal text-blue normal-case">{copy.index}</span>
-            <span className="h-px w-8 bg-white/20" aria-hidden="true" />
+            <span className="h-px w-8 bg-line" aria-hidden="true" />
             {copy.eyebrow}
           </p>
           <h2

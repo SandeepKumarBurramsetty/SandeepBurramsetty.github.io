@@ -83,12 +83,12 @@ export function Contact() {
 
   return (
     <Section copy={{ ...portfolio.sections.contact, lede: profile.contactNote }}>
-      <div className="surface divide-y divide-white/10">
+      <div className="surface divide-y divide-line">
         {links.map((link) => (
           <a
             key={link.label}
             href={link.href}
-            className="flex flex-col gap-3 px-5 py-5 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center sm:justify-between sm:px-7"
+            className="flex flex-col gap-3 px-5 py-5 transition-colors hover:bg-blue/5 sm:flex-row sm:items-center sm:justify-between sm:px-7"
             {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             {...(link.download ? { download: profile.resumeDownloadName } : {})}
           >

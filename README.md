@@ -45,23 +45,35 @@ npm run preview
 
 ## Deploy
 
-`npm run build` writes a static site to `dist/`. GitHub Pages is set up in `.github/workflows/pages.yml`. It builds on every push to `main` and publishes the site.
+The site is hosted on GitHub Pages from [SandeepKumarBurramsetty/SandeepBurramsetty.github.io](https://github.com/SandeepKumarBurramsetty/SandeepBurramsetty.github.io). `.github/workflows/pages.yml` builds on every push to `main`. GitHub Pages is the right host here: the pipeline is already in place, the site is static, and Pages issues the HTTPS certificate for a custom domain.
 
-The GitHub repository is [SandeepKumarBurramsetty/SandeepBurramsetty.github.io](https://github.com/SandeepKumarBurramsetty/SandeepBurramsetty.github.io). After the Pages workflow runs, the site is at:
+`public/CNAME` contains `sandeepburramsetty.com`. That is the canonical host. GitHub redirects `www.sandeepburramsetty.com` to that apex when both names point at Pages.
 
-- https://sandeepkumarburramsetty.github.io/SandeepBurramsetty.github.io/
-- https://sandeepburramsetty.com once the domain’s DNS points at GitHub Pages
+Until those DNS records exist, the published site remains at https://sandeepkumarburramsetty.github.io/SandeepBurramsetty.github.io/. After the custom domain is verified, Pages serves the same files at https://sandeepburramsetty.com/.
 
-`public/CNAME` is not in the repo yet. Add it back, with the single line `sandeepburramsetty.com`, only after the domain’s DNS points at GitHub. If that file is published first, GitHub sends visitors to the custom domain and the github.io address stops loading.
+### DNS
 
-At the domain registrar, point the name at GitHub Pages:
+Add these records at whoever manages DNS for the domain. The steps are the same on any registrar; only the screen labels differ.
 
-- `sandeepburramsetty.com` — four A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- `www.sandeepburramsetty.com` — a CNAME record to `sandeepkumarburramsetty.github.io`
+| Host | Type | Value |
+| --- | --- | --- |
+| `@` (apex) | A | `185.199.108.153` |
+| `@` (apex) | A | `185.199.109.153` |
+| `@` (apex) | A | `185.199.110.153` |
+| `@` (apex) | A | `185.199.111.153` |
+| `www` | CNAME | `sandeepkumarburramsetty.github.io` |
 
-Then turn on Enforce HTTPS in the repository’s Pages settings.
+Remove any other A, AAAA, or CNAME records on `@` and `www` that point somewhere else. Do not put a CNAME on the apex if the registrar also asks for the A records above.
 
-If the site is served from a subpath instead, set Vite `base` in `vite.config.ts` before building.
+### HTTPS and verification
+
+1. Push to `main` so `public/CNAME` is in the deployed site.
+2. Open the repository **Settings → Pages**.
+3. Confirm the custom domain shows `sandeepburramsetty.com`. If it does not, enter that name and save. Leave **Source** set to **GitHub Actions**.
+4. Wait until GitHub reports the DNS check as successful. That can take from a few minutes to 24 hours.
+5. Turn on **Enforce HTTPS**. GitHub provisions the certificate. Do not enable it before the DNS check succeeds, or the certificate request can fail.
+
+`www` should then redirect to `https://sandeepburramsetty.com/`.
 
 ## Stack
 
