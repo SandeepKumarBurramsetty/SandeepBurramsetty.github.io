@@ -1,4 +1,5 @@
 import { portfolio } from "../data/portfolio";
+import { publicUrl } from "../lib/publicUrl";
 import { Container } from "./Container";
 import { IconArrow, IconDownload, IconGitHub, IconLinkedIn } from "./Icons";
 import { TopologyField } from "./TopologyField";
@@ -42,7 +43,7 @@ export function Hero() {
               {cta.primaryLabel}
               <IconArrow className="arrow size-4" />
             </a>
-            <a className="btn btn-ghost" href={profile.resumeUrl} download={profile.resumeDownloadName}>
+            <a className="btn btn-ghost" href={publicUrl(profile.resumeUrl)} download={profile.resumeDownloadName}>
               <IconDownload />
               {cta.secondaryLabel}
             </a>

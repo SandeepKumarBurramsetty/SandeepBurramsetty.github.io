@@ -47,7 +47,12 @@ npm run preview
 
 `npm run build` writes a static site to `dist/`. GitHub Pages is set up in `.github/workflows/pages.yml`. It builds on every push to `main` and publishes the site.
 
-The custom domain is `sandeepburramsetty.com` (`public/CNAME`). GitHub Pages also serves the site at `https://sandeepkumarburramsetty.github.io` once the repository `SandeepKumarBurramsetty.github.io` exists and the workflow has run.
+The GitHub repository is [SandeepKumarBurramsetty/SandeepBurramsetty.github.io](https://github.com/SandeepKumarBurramsetty/SandeepBurramsetty.github.io). After the Pages workflow runs, the site is at:
+
+- https://sandeepkumarburramsetty.github.io/SandeepBurramsetty.github.io/
+- https://sandeepburramsetty.com once the domain’s DNS points at GitHub Pages
+
+The custom domain is stored in `public/CNAME`.
 
 At the domain registrar, point the name at GitHub Pages:
 

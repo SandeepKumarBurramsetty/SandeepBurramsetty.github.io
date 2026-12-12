@@ -1,4 +1,5 @@
 import { portfolio } from "../data/portfolio";
+import { publicUrl } from "../lib/publicUrl";
 import { Section } from "./Section";
 
 export function About() {
@@ -10,7 +11,7 @@ export function About() {
         <figure className="mx-auto w-full max-w-[17.5rem] lg:sticky lg:top-28 lg:mx-0">
           <div className="portrait-frame">
             <img
-              src={profile.portraitSrc}
+              src={publicUrl(profile.portraitSrc)}
               alt={`Studio portrait of ${profile.name}`}
               width={332}
               height={430}

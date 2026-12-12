@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { portfolio } from "../data/portfolio";
+import { publicUrl } from "../lib/publicUrl";
 import { IconArrow } from "./Icons";
 import { PlaceholderChip } from "./PlaceholderChip";
 import { Section } from "./Section";
@@ -73,7 +74,7 @@ export function Contact() {
     {
       label: "Resume",
       value: profile.resumeUrl,
-      href: profile.resumeUrl,
+      href: publicUrl(profile.resumeUrl),
       action: "Download",
       external: false,
       download: true,
