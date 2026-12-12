@@ -160,7 +160,7 @@ export const portfolio = {
       "AI Software Engineer specializing in Generative AI, enterprise applications, and scalable full-stack solutions.",
     heroIntro:
       "I design and build production systems that make enterprise information easier to reach — through software architecture, intelligent search, and Generative AI.",
-    currentLine: "AI Software Developer 3 · United Wholesale Mortgage",
+    currentLine: "Software Developer III - AI· United Wholesale Mortgage",
     heroMeta: "Enterprise · Generative AI · .NET",
     summary: [
       "I am a software engineer passionate about building scalable enterprise applications and AI-powered solutions. My expertise spans full-stack development, cloud engineering, enterprise content management, and Generative AI.",
