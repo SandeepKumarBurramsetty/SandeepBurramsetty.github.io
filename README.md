@@ -52,7 +52,7 @@ The GitHub repository is [SandeepKumarBurramsetty/SandeepBurramsetty.github.io](
 - https://sandeepkumarburramsetty.github.io/SandeepBurramsetty.github.io/
 - https://sandeepburramsetty.com once the domain’s DNS points at GitHub Pages
 
-The custom domain is stored in `public/CNAME`.
+`public/CNAME` is not in the repo yet. Add it back, with the single line `sandeepburramsetty.com`, only after the domain’s DNS points at GitHub. If that file is published first, GitHub sends visitors to the custom domain and the github.io address stops loading.
 
 At the domain registrar, point the name at GitHub Pages:
 
