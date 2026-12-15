@@ -114,6 +114,10 @@ export type Portfolio = {
     copyrightYear: number;
     contactNote: string;
   };
+  visitors: {
+    namespace: string;
+    key: string;
+  };
   cta: {
     primaryLabel: string;
     primaryHref: string;
@@ -180,6 +184,10 @@ export const portfolio = {
     copyrightYear: 2026,
     contactNote:
       "I am open to conversations about Generative AI, enterprise search, and full-stack engineering — especially work where the system has to hold up in production.",
+  },
+  visitors: {
+    namespace: "sandeepburramsetty.com",
+    key: "visits",
   },
   cta: {
     primaryLabel: "View My Work",

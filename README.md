@@ -43,6 +43,8 @@ npm run preview
 
 `npm run build` typechecks and writes a static site to `dist/`.
 
+The footer shows a visitor count. A browser is counted once. The “Ask about me” button answers from the portfolio content on this page.
+
 ## Deploy
 
 The site is hosted on GitHub Pages from [SandeepKumarBurramsetty/SandeepBurramsetty.github.io](https://github.com/SandeepKumarBurramsetty/SandeepBurramsetty.github.io). `.github/workflows/pages.yml` builds on every push to `main`. GitHub Pages is the right host here: the pipeline is already in place, the site is static, and Pages issues the HTTPS certificate for a custom domain.

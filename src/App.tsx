@@ -1,4 +1,5 @@
 import { About } from "./components/About";
+import { Assistant } from "./components/Assistant";
 import { AiEngineering } from "./components/AiEngineering";
 import { Contact } from "./components/Contact";
 import { Experience } from "./components/Experience";
@@ -28,6 +29,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Assistant />
     </>
   );
 }

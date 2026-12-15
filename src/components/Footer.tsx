@@ -1,5 +1,6 @@
 import { navItems, portfolio } from "../data/portfolio";
 import { Container } from "./Container";
+import { VisitorCount } from "./VisitorCount";
 
 export function Footer() {
   const { profile, display } = portfolio;
@@ -10,6 +11,9 @@ export function Footer() {
         <div>
           <p className="font-medium text-paper">{profile.name}</p>
           <p className="mt-1 max-w-sm text-sm leading-relaxed text-mist">{profile.title}</p>
+          <div className="mt-3">
+            <VisitorCount />
+          </div>
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
           {navItems.map((item) => (
