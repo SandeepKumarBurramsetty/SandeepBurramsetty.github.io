@@ -216,7 +216,7 @@ export const portfolio = {
       index: "03",
       eyebrow: "Work",
       title: "Featured projects",
-      lede: "ChatUWM at United Wholesale Mortgage, material-tracking systems for Johnson and Johnson, and policy applications for Nationwide Insurance.",
+      lede: "ChatUWM at United Wholesale Mortgage, material-tracking systems for Johnson and Johnson Vision, and policy applications for Nationwide Insurance.",
     },
     experience: {
       id: "experience",
@@ -224,7 +224,7 @@ export const portfolio = {
       index: "04",
       eyebrow: "Experience",
       title: "Professional experience",
-      lede: "Enterprise applications and Generative AI at United Wholesale Mortgage, with earlier full-stack delivery for Johnson and Johnson and Nationwide Insurance.",
+      lede: "Enterprise applications and Generative AI at United Wholesale Mortgage, with earlier full-stack delivery for Johnson and Johnson Vision and Nationwide Insurance.",
     },
     ai: {
       id: "ai",
@@ -366,7 +366,7 @@ export const portfolio = {
       id: "jnj-manufacturing",
       name: "Material Tracking and Product Delivery",
       summary:
-        "Websites for material tracking and product delivery in the lens manufacturing process, built at Euniverse Technologies for Johnson and Johnson in Jacksonville, FL. The stack is Angular on the front end and .NET Core services, microservices, and REST APIs against SQL Server.",
+        "Websites for material tracking and product delivery in the lens manufacturing process at Johnson and Johnson Vision. The stack is Angular on the front end and .NET Core services, microservices, and REST APIs against SQL Server.",
       architecture: [
         "Responsive front ends in Angular, HTML, CSS, and JavaScript",
         "Microservices and REST APIs in .NET Core and C#",
@@ -441,12 +441,10 @@ export const portfolio = {
       ],
     },
     {
-      id: "euniverse",
+      id: "jj-vision",
       role: ".NET Full Stack Developer",
-      company: "Euniverse Technologies",
-      client: "Johnson and Johnson, Jacksonville, FL",
-      /* EDIT: the resume leaves the end date as [End Date]. Replace it when you have the month. */
-      dates: "Jan 2024 – [End Date]",
+      company: "Johnson and Johnson Vision",
+      dates: "Jan 2024 – December 2024",
       current: false,
       placeholder: false,
       summary:

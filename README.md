@@ -8,12 +8,11 @@ All biography, links, dates, project copy, and placeholders live in one file:
 
 ## Replace the remaining placeholders
 
-Search that file for `EDIT`. Two fields are still open because they are not on the resume:
+Search that file for `EDIT`. One field is still open because it is not on the résumé:
 
 | What | Where |
 | --- | --- |
 | GitHub | `profile.githubUrl` is still `https://github.com/your-username`. |
-| Euniverse end date | `experience` → Euniverse Technologies → `dates` is `Jan 2024 – [End Date]`. |
 
 Email, phone, LinkedIn, the portrait, and the resume PDF are already filled in. The resume file is `public/Sandeep-Kumar-Burramsetty-Resume.pdf`.
 

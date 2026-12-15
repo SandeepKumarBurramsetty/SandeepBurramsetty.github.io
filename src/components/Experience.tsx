@@ -31,7 +31,6 @@ export function Experience() {
               </div>
               <h3 className="mt-3 text-xl font-medium tracking-[-0.02em] text-paper">{entry.role}</h3>
               <p className="mt-1 text-base text-body">{entry.company}</p>
-              {entry.client ? <p className="mt-1 text-sm text-body">Client: {entry.client}</p> : null}
               {entry.location ? <p className="mt-1 text-sm text-mist">{entry.location}</p> : null}
               <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-mist">
                 <span>{entry.dates}</span>
