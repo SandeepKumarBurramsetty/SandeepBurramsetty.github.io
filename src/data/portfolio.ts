@@ -173,7 +173,7 @@ export const portfolio = {
     ],
     aboutBridge:
       "That practice now includes ChatUWM at United Wholesale Mortgage: a Generative AI chatbot for finding enterprise knowledge through conversation, built with RAG, embeddings, and semantic search.",
-      email: "sandeep.emailconnect@gmail.com",
+    email: "sandeep.emailconnect@gmail.com",
     phone: "+1 806-701-9354",
     /* EDIT: GitHub is not on the resume. Replace this URL when you have a public profile. */
     githubUrl: "https://github.com/your-username",
